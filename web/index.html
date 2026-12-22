@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+ <head>
+  <meta content="Made with AI" name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure"/>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   ShortHub | Mes raccourcis
+  </title>
+  <style>
+   :root { font-family: Segoe UI, system-ui, sans-serif; color-scheme: light dark; }
+        body { max-width: 1160px; margin: 25px auto; padding: 0 18px; background: Canvas; color: CanvasText; }
+        button, input, select, textarea { font: inherit; border-radius: 8px; border: 1px solid #8886; padding: 9px; }
+        button { background: #2563eb; color: white; cursor: pointer; border: 0; }
+        button.secondary { background: #555; }
+        button.danger { background: #a52a2a; }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+        button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid orange; }
+        [hidden] { display: none !important; }
+        .row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 10px 0; }
+        .row input, .row textarea { flex: 1; min-width: 155px; }
+        .status { padding: 10px; background: #8882; border-radius: 8px; }
+        #warning { background: #fff3cd; color: #713f12; border: 2px solid #b45309; padding: 12px; border-radius: 9px; margin: 10px 0; }
+        #permissionPrompt { border: 2px solid #2563eb; border-radius: 10px; padding: 12px; margin: 10px 0; }
+        section { margin: 20px 0; }
+        details { border: 1px solid #8885; border-radius: 11px; margin: 9px 0; padding: 12px; }
+        summary { cursor: pointer; font-weight: 700; }
+        .master { background: #8881; }
+        .master > summary { font-size: 1.2em; }
+        .category { background: Canvas; }
+        .categoryHeader { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .categoryHeader summary { flex: 1; min-width: 130px; }
+        .categoryHeader button { font-size: .85em; padding: 6px 10px; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fill,minmax(175px,1fr)); gap: 9px; margin-top: 10px; }
+        .card { border: 1px solid #8885; border-radius: 10px; padding: 11px; overflow-wrap: anywhere; }
+        .card h4 { font-size: .95em; margin: 4px 0; }
+        .card small { opacity: .75; font-size: .76em; }
+        .card p { font-size: .86em; margin: 7px 0; white-space: pre-wrap; }
+        .actions { display: flex; gap: 6px; margin-top: 9px; }
+        .actions a, .actions button { display: inline-flex; justify-content: center; align-items: center; min-width: 36px; min-height: 34px; padding: 4px 8px; box-sizing: border-box; border-radius: 7px; font-size: 18px; text-decoration: none; background: #2563eb; color: white; border: 0; }
+        .actions button.secondary { background: #555; }
+        .actions button.danger { background: #a52a2a; }
+        fieldset { border: 1px solid #8885; border-radius: 10px; margin: 12px 0; }
+        .help { font-size: .88em; opacity: .8; }
+        .categoryMenu { position: relative; }
+        .categoryMenuPanel { position: absolute; top: 100%; right: 0; z-index: 20; width: min(340px, 85vw); max-height: min(65vh, 550px); overflow-y: auto; background: Canvas; color: CanvasText; border: 1px solid #8888; border-radius: 10px; box-shadow: 0 8px 25px #0003; padding: 14px; }
+        .categoryMenuPanel fieldset { margin: 8px 0 15px; padding: 8px 12px; }
+        .categoryMenuPanel legend { font-weight: 700; }
+        .categoryMenuPanel label { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; }
+        .categoryMenuPanel input { width: 17px; height: 17px; flex-shrink: 0; }
+        .categoryMenuPanel .masterCheck { font-weight: 700; border-bottom: 1px solid #8885; padding-bottom: 9px; }
+        .categoryMenuPanel .menuHelp { font-size: .8em; opacity: .8; margin: 0 0 8px; }
+    
+        /* ShortHub : palette inspirée de l'identité visuelle EDF. */
+        :root { color-scheme: light; --blue: #07387a; --orange: #ff5e11; --paper: #f3f7fb; --ink: #18304b; }
+        body { max-width: 1250px; background: var(--paper); color: var(--ink); }
+        h1.brand { color: var(--blue); font-size: 2.5rem; letter-spacing: -.055em; margin: 15px 0 20px; }
+        h1.brand::before { content: ''; display: inline-block; width: 13px; height: 34px; background: var(--orange); border-radius: 8px; transform: rotate(22deg); margin-right: 14px; vertical-align: -4px; }
+        h2, summary { color: var(--blue); }
+        button, .actions a { background: var(--blue); }
+        button:hover, .actions a:hover { filter: brightness(1.12); }
+        button.secondary { background: #526981; }
+        button.danger { background: #a93636; }
+        .status { background: #e5edf7; border-left: 4px solid var(--orange); }
+        .master { background: #e8eff9; border-left: 4px solid var(--blue); }
+        .category, .card, #editorPanel, .categoryMenuPanel { background: white; }
+        .card { border-top: 3px solid var(--orange); box-shadow: 0 2px 8px #102c4d0b; }
+        #categoryMenuButton, #save { background: var(--orange); color: #1b2938; font-weight: 700; }
+        .categoryMenuPanel input { accent-color: var(--blue); }
+        .linkMenu { position: relative; margin-left: auto; }
+        .linkMenu > summary { list-style: none; cursor: pointer; border-radius: 7px; background: var(--blue); color: white; padding: 7px 10px; font-weight: 700; }
+        .linkMenu > summary::-webkit-details-marker { display: none; }
+        .linkMenuOptions { position: absolute; right: 0; bottom: 100%; z-index: 15; min-width: 180px; padding: 8px; border: 1px solid #a9bbcd; border-radius: 9px; background: white; box-shadow: 0 6px 20px #0002; }
+        .linkMenuOptions button { display: block; width: 100%; margin: 3px 0; text-align: left; font-size: .9rem; }
+        .linkMenuOptions select { width: 100%; margin: 5px 0; }
+        .linkMenuOptions label { display: block; font-size: .8rem; }
+        @media (prefers-color-scheme: dark) { .linkMenuOptions { background: #192739; } }
+        @media (prefers-color-scheme: dark) {
+            :root { color-scheme: dark; --paper: #111b29; --ink: #e8eff9; }
+            h1.brand, h2, summary { color: #a9cfff; }
+            .status, .master { background: #1d314a; }
+            .category, .card, #editorPanel, .categoryMenuPanel { background: #192739; color: #f1f5fb; }
+            .categoryMenuPanel { color: #f1f5fb; }
+        }
+  </style>
+ </head>
+ <body>
+  <h1 class="brand">
+   ShortHub
+  </h1>
+  <div class="row">
+   <button id="openCommon">
+    📂 JSON commun
+   </button>
+   <button id="openPersonal">
+    📂 JSON personnel
+   </button>
+   <button id="newPersonal">
+    ＋ Créer mon JSON
+   </button>
+   <button id="reauthorize">
+    🔓 Réautoriser
+   </button>
+   <button disabled="" id="save">
+    💾 Enregistrer
+   </button>
+   <div class="categoryMenu" id="categoryMenu">
+    <button aria-controls="categoryMenuPanel" aria-expanded="false" id="categoryMenuButton" type="button">
+     Catégories ▾
+    </button>
+    <div class="categoryMenuPanel" hidden="" id="categoryMenuPanel">
+     <div id="categoryMenuContent">
+     </div>
+    </div>
+   </div>
+  </div>
+  <div class="status" id="status" role="status">
+   Initialisation…
+  </div>
+  <div hidden="" id="permissionPrompt">
+   <strong>
+    🔓 Autorisation des fichiers nécessaire
+   </strong>
+   <p>
+    Les références des JSON sont mémorisées. Sélectionne les JSON manquants.
+   </p>
+   <button id="grantOnStart">
+    Autoriser l'accès aux fichiers
+   </button>
+  </div>
+  <div hidden="" id="warning" role="alert">
+   ⚠️ Modifications non enregistrées. Pense à sauvegarder avant de quitter.
+  </div>
+  <section>
+   <details id="editorPanel">
+    <summary>
+     ⚙️ Gérer mes favoris personnels
+    </summary>
+    <div hidden="" id="editor">
+     <fieldset>
+      <legend>
+       Catégories personnelles
+      </legend>
+      <div class="row">
+       <input aria-label="Nouvelle catégorie" id="categoryName" placeholder="Nouvelle catégorie"/>
+       <button id="addCategory">
+        Ajouter une catégorie
+       </button>
+      </div>
+      <div class="row">
+       <select aria-label="Catégorie à modifier" id="categorySelect">
+       </select>
+       <button class="secondary" id="renameCategory">
+        Renommer
+       </button>
+       <button class="danger" id="deleteCategory">
+        Supprimer
+       </button>
+      </div>
+     </fieldset>
+     <fieldset>
+      <legend>
+       Ajouter un raccourci
+      </legend>
+      <form id="linkForm">
+       <div class="row">
+        <input aria-label="Nom" id="linkName" placeholder="Nom du raccourci" required=""/>
+        <select aria-label="Type" id="linkType">
+         <option value="web">
+          🌐 Site web
+         </option>
+         <option value="dossier">
+          📁 Dossier Windows
+         </option>
+        </select>
+        <select aria-label="Catégorie" id="linkCategory">
+        </select>
+       </div>
+       <div class="row">
+        <input aria-label="Adresse ou chemin" id="linkUrl" placeholder="https://exemple.fr" required=""/>
+       </div>
+       <div class="row">
+        <textarea aria-label="Description" id="linkDescription" placeholder="Description facultative" rows="2"></textarea>
+        <button type="submit">
+         ＋ Ajouter
+        </button>
+       </div>
+      </form>
+     </fieldset>
+    </div>
+   </details>
+  </section>
+  <section>
+   <h2>
+    Raccourcis
+   </h2>
+   <p class="help">
+    Choisis les catégories visibles dans le menu « Catégories » en haut de page. Replier une catégorie ne nécessite pas de sauvegarde.
+   </p>
+   <div id="groupedFavorites">
+   </div>
+  </section>
+  <script>
+   'use strict';
+
+        // 1. DONNÉES ET PRÉFÉRENCES
+        const DATABASE_NAME = 'favoris-equipe-handles-v1';
+        const $ = (id) => document.getElementById(id);
+        const blankPersonal = () => ({
+            categories: [],
+            parametres: { categoriesMasquees: { commun: [], perso: [] } }
+        });
+        let common = { categories: [] };
+        let personal = blankPersonal();
+        let handles = { commun: null, perso: null };
+        let loaded = { commun: false, perso: false };
+        let dirty = false;
+        let authorizing = false;
+        let authorizationTimer = null;
+        const expandedCategories = { commun: new Set(), perso: new Set() };
+        const collapsedCategories = { commun: new Set(), perso: new Set() };
+
+        function notify(message) {
+            $('status').textContent = message;
+        }
+
+        function preferences() {
+            personal.parametres ??= {};
+            personal.parametres.categoriesMasquees ??= {};
+            const hidden = personal.parametres.categoriesMasquees;
+            if (!Array.isArray(hidden.commun)) hidden.commun = [];
+            if (!Array.isArray(hidden.perso)) hidden.perso = [];
+            return hidden;
+        }
+
+        function normalizeJson(data) {
+            if (!data || !Array.isArray(data.categories)) {
+                throw new Error('Le JSON doit contenir un tableau "categories".');
+            }
+            return {
+                categories: data.categories.filter((category) => category && typeof category.nom === 'string').map((category) => ({
+                    nom: category.nom,
+                    liens: (Array.isArray(category.liens) ? category.liens : [])
+                        .filter((link) => link && typeof link.url === 'string')
+                        .map((link) => ({
+                            nom: String(link.nom || link.url),
+                            url: link.url,
+                            type: link.type === 'dossier' ? 'dossier' : 'web',
+                            description: String(link.description || '')
+                        }))
+                })),
+                ...(data.parametres && typeof data.parametres === 'object' ? { parametres: data.parametres } : {})
+            };
+        }
+
+        // 2. URL WEB ET CHEMINS WINDOWS
+        function validWebsite(text) {
+            try {
+                const url = new URL(text);
+                return ['http:', 'https:'].includes(url.protocol) ? url : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function validFolder(text) {
+            return /^[a-zA-Z]:\\/.test(text) || /^\\\\[^\\]+\\[^\\]+/.test(text);
+        }
+
+        function folderUrl(path) {
+            if (path.startsWith('\\\\')) {
+                return 'file://' + path.slice(2).split('\\').map(encodeURIComponent).join('/');
+            }
+            return 'file:///' + path[0].toUpperCase() + ':/' + path.slice(3).split('\\').filter(Boolean).map(encodeURIComponent).join('/');
+        }
+
+        async function copyFolder(path) {
+            try {
+                await navigator.clipboard.writeText(path);
+                notify('✅ Chemin copié : colle-le dans l’Explorateur Windows.');
+            } catch {
+                const input = document.createElement('textarea');
+                input.value = path;
+                input.style.position = 'absolute';
+                input.style.left = '-9999px';
+                document.body.append(input);
+                input.select();
+                const success = document.execCommand('copy');
+                input.remove();
+                if (success) notify('✅ Chemin copié.');
+                else prompt('Copie le chemin :', path);
+            }
+        }
+
+        // 3. SAUVEGARDE ET AVERTISSEMENTS
+        function updateSaveState() {
+            $('warning').hidden = !dirty;
+            $('save').disabled = !dirty || !handles.perso;
+        }
+
+        function changed() {
+            dirty = true;
+            notify('Modifications non enregistrées.');
+            render();
+        }
+
+        window.addEventListener('beforeunload', (event) => {
+            if (!dirty) return;
+            event.preventDefault();
+            event.returnValue = '';
+        });
+
+                  // 4-5. Stockage natif Tauri : aucun handle navigateur.
+          const invoke = window.__TAURI__.core.invoke;
+          async function loadNative(type, path) {
+              const result = await invoke('read_json', { kind: type, path: path || null });
+              const data = normalizeJson(JSON.parse(result.content));
+              if (type === 'commun') common = data;
+              else { personal = data; preferences(); dirty = false; }
+              handles[type] = result.path;
+              loaded[type] = true;
+              render();
+          }
+          async function chooseFile(type) {
+              if (dirty && !confirm('Modifications non enregistrées. Continuer ?')) return;
+              try {
+                  const path = await invoke('pick_json', { save: false, suggested: '' });
+                  if (!path) return;
+                  await loadNative(type, path);
+                  notify('Fichier chargé : ' + path);
+              } catch (error) { notify('Erreur : ' + error); }
+          }
+          async function savePersonal() {
+              if (!handles.perso) return;
+              try {
+                  await invoke('write_json', { kind: 'perso', path: handles.perso, content: JSON.stringify(personal, null, 2) });
+                  dirty = false;
+                  render();
+                  notify('JSON personnel enregistré.');
+              } catch (error) { notify('Sauvegarde impossible : ' + error); }
+          }
+          async function createPersonal() {
+              if (dirty && !confirm('Modifications non enregistrées. Continuer ?')) return;
+              try {
+                  const path = await invoke('pick_json', { save: true, suggested: 'favoris_perso.json' });
+                  if (!path) return;
+                  personal = blankPersonal(); handles.perso = path; loaded.perso = true;
+                  dirty = true; render(); await savePersonal();
+              } catch (error) { notify('Erreur : ' + error); }
+          }
+          async function restoreAtStartup() {
+              const results = [];
+              for (const type of ['commun', 'perso']) {
+                  try { await loadNative(type, null); results.push(type + ' chargé'); }
+                  catch (error) { results.push(type + ' : fichier à sélectionner'); }
+              }
+              $('permissionPrompt').hidden = true;
+              notify(results.join(' | '));
+          }
+          async function reauthorizeFiles() { await restoreAtStartup(); }
+// 6. CARTE COMPACTE : BOUTONS À ICÔNES AVEC INFOBULLES
+        function iconAction(icon, label, className, callback) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = className;
+            button.textContent = icon;
+            button.title = label;
+            button.setAttribute('aria-label', label);
+            button.addEventListener('click', callback);
+            return button;
+        }
+
+        function createCard(type, categoryIndex, link, linkIndex) {
+            const isFolder = link.type === 'dossier';
+            const url = isFolder ? null : validWebsite(link.url);
+            if ((!isFolder && !url) || (isFolder && !validFolder(link.url))) return null;
+            const card = document.createElement('article');
+            card.className = 'card';
+            const title = document.createElement('h4');
+            title.textContent = `${isFolder ? '📁' : '🌐'} ${link.nom}`;
+            const address = document.createElement('small');
+            address.textContent = isFolder ? link.url : url.hostname;
+            card.append(title, address);
+            if (link.description) {
+                const description = document.createElement('p');
+                description.textContent = link.description;
+                card.append(description);
+            }
+            const actions = document.createElement('div');
+            actions.className = 'actions';
+            const open = document.createElement('a');
+            open.href = isFolder ? '#' : url.href;
+            open.target = '_blank';
+            open.rel = 'noopener noreferrer';
+            open.textContent = '↗️';
+            open.title = isFolder ? 'Ouvrir le dossier' : 'Ouvrir le site';
+            open.setAttribute('aria-label', open.title);
+            if (isFolder) open.addEventListener('click', async (event) => { event.preventDefault(); try { await invoke('open_folder', { path: link.url }); } catch (error) { notify('Ouverture impossible : ' + error); } });
+              actions.append(open);
+            if (isFolder) {
+                actions.append(iconAction('📋', 'Copier le chemin', 'secondary', () => copyFolder(link.url)));
+            }
+            if (type === 'perso' && loaded.perso) {
+                const menu = document.createElement('details');
+                menu.className = 'linkMenu';
+                const summary = document.createElement('summary');
+                summary.textContent = '☰';
+                summary.title = 'Actions sur le raccourci';
+                summary.setAttribute('aria-label', 'Actions sur le raccourci');
+                const options = document.createElement('div');
+                options.className = 'linkMenuOptions';
+                const label = document.createElement('label');
+                label.textContent = '📂 Changer de catégorie';
+                const select = document.createElement('select');
+                select.setAttribute('aria-label', 'Déplacer le raccourci vers');
+                const placeholder = document.createElement('option');
+                placeholder.value = '';
+                placeholder.textContent = 'Choisir une catégorie…';
+                select.append(placeholder);
+                personal.categories.forEach((category, index) => {
+                    if (index === categoryIndex) return;
+                    const option = document.createElement('option');
+                    option.value = String(index);
+                    option.textContent = category.nom;
+                    select.append(option);
+                });
+                select.addEventListener('change', () => {
+                    if (select.value === '') return;
+                    const targetIndex = Number(select.value);
+                    const [moved] = personal.categories[categoryIndex].liens.splice(linkIndex, 1);
+                    personal.categories[targetIndex].liens.push(moved);
+                    changed();
+                });
+                label.append(select);
+                const remove = iconAction('🗑️ Supprimer', 'Supprimer le raccourci', 'danger', () => {
+                    if (!confirm('Supprimer ce raccourci ?')) return;
+                    personal.categories[categoryIndex].liens.splice(linkIndex, 1);
+                    changed();
+                });
+                options.append(label, remove);
+                menu.append(summary, options);
+                actions.append(menu);
+            }
+            card.append(actions);
+            return card;
+        }
+
+        // 7. FILTRE DES CATÉGORIES DANS LE MENU SUPÉRIEUR
+        const alphabetical = (a, b) => a.nom.localeCompare(b.nom, 'fr', { sensitivity: 'base' });
+        let menuPinned = false;
+
+        function setMenuOpen(open) {
+            $('categoryMenuPanel').hidden = !open;
+            $('categoryMenuButton').setAttribute('aria-expanded', String(open));
+        }
+
+        function updateVisibleCategories(type, names, visible) {
+            if (!loaded.perso) return notify('Charge ton JSON personnel pour enregistrer les filtres.');
+            const hidden = new Set(preferences()[type]);
+            for (const name of names) {
+                if (visible) hidden.delete(name);
+                else hidden.add(name);
+            }
+            const previous = preferences()[type];
+            const next = [...hidden];
+            if (previous.length === next.length && previous.every((name) => hidden.has(name))) return;
+            preferences()[type] = next;
+            changed();
+        }
+
+        function makeCheckbox(labelText, checked, onChange, disabled = false) {
+            const label = document.createElement('label');
+            const checkbox = document.createElement('input');
+            checkbox.type = 'checkbox';
+            checkbox.checked = checked;
+            checkbox.disabled = disabled;
+            checkbox.addEventListener('change', () => onChange(checkbox.checked));
+            label.append(checkbox, document.createTextNode(labelText));
+            return { label, checkbox };
+        }
+
+        function renderCategoryMenu() {
+            const container = $('categoryMenuContent');
+            container.replaceChildren();
+            const hint = document.createElement('p');
+            hint.className = 'menuHelp';
+            hint.textContent = 'Coche une catégorie pour l’afficher. Enregistre ensuite tes préférences.';
+            container.append(hint);
+
+            for (const [type, data, title] of [
+                ['commun', common, 'Commun'],
+                ['perso', personal, 'Personnel']
+            ]) {
+                const fieldset = document.createElement('fieldset');
+                const legend = document.createElement('legend');
+                legend.textContent = title;
+                fieldset.append(legend);
+
+                const categories = [...data.categories].sort(alphabetical);
+                const hidden = new Set(preferences()[type]);
+                const allVisible = categories.every((category) => !hidden.has(category.nom));
+                const master = makeCheckbox('Tout afficher', allVisible, (visible) => {
+                    updateVisibleCategories(type, categories.map((category) => category.nom), visible);
+                }, !loaded.perso || !categories.length);
+                master.label.className = 'masterCheck';
+                master.checkbox.indeterminate = !allVisible && categories.some((category) => !hidden.has(category.nom));
+                fieldset.append(master.label);
+
+                for (const category of categories) {
+                    const item = makeCheckbox(category.nom, !hidden.has(category.nom), (visible) => {
+                        updateVisibleCategories(type, [category.nom], visible);
+                    }, !loaded.perso);
+                    fieldset.append(item.label);
+                }
+                container.append(fieldset);
+            }
+        }
+
+        function createCategory(type, category, index) {
+            const box = document.createElement('details');
+            box.className = 'category';
+            box.open = !collapsedCategories[type].has(category.nom);
+            const heading = document.createElement('summary');
+            heading.textContent = `📁 ${category.nom} (${category.liens.length})`;
+            box.append(heading);
+            const cards = document.createElement('div');
+            cards.className = 'cards';
+            category.liens.forEach((link, linkIndex) => {
+                const card = createCard(type, index, link, linkIndex);
+                if (card) cards.append(card);
+            });
+            if (cards.childElementCount) box.append(cards);
+            else {
+                const empty = document.createElement('p');
+                empty.className = 'help';
+                empty.textContent = 'Aucun raccourci dans cette catégorie.';
+                box.append(empty);
+            }
+            // Replier ou déplier n'entraîne aucune sauvegarde.
+            box.addEventListener('toggle', () => {
+                if (box.open) collapsedCategories[type].delete(category.nom);
+                else collapsedCategories[type].add(category.nom);
+            });
+            return box;
+        }
+
+        const masterCollapsed = { commun: false, perso: false };
+
+        function createMaster(type, data, label) {
+            const box = document.createElement('details');
+            box.className = 'master';
+            box.open = !masterCollapsed[type];
+            const heading = document.createElement('summary');
+            heading.textContent = label;
+            box.append(heading);
+            const hidden = new Set(preferences()[type]);
+            data.categories.forEach((category, index) => {
+                if (!hidden.has(category.nom)) box.append(createCategory(type, category, index));
+            });
+            box.addEventListener('toggle', () => {
+                masterCollapsed[type] = !box.open;
+            });
+            return box;
+        }
+
+        function renderSelects() {
+            for (const id of ['categorySelect', 'linkCategory']) {
+                const select = $(id);
+                const previous = select.value;
+                select.replaceChildren();
+                personal.categories.forEach((category, index) => {
+                    const option = document.createElement('option');
+                    option.value = String(index);
+                    option.textContent = category.nom;
+                    select.append(option);
+                });
+                if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+            }
+        }
+
+        function render() {
+            $('editor').hidden = !loaded.perso;
+            updateSaveState();
+            renderSelects();
+            renderCategoryMenu();
+            $('groupedFavorites').replaceChildren(
+                createMaster('commun', common, '🏢 Commun'),
+                createMaster('perso', personal, '👤 Personnel')
+            );
+        }
+
+        // 8. GESTION DES FAVORIS PERSONNELS
+        function addCategory() {
+            const name = $('categoryName').value.trim();
+            if (!name) return;
+            if (personal.categories.some((category) => category.nom === name)) return notify('Cette catégorie existe déjà.');
+            personal.categories.push({ nom: name, liens: [] });
+            $('categoryName').value = '';
+            changed();
+        }
+
+        function renameCategory() {
+            const index = Number($('categorySelect').value);
+            const category = personal.categories[index];
+            if (!category) return;
+            const name = prompt('Nouveau nom :', category.nom)?.trim();
+            if (!name || personal.categories.some((item, i) => i !== index && item.nom === name)) return;
+            preferences().perso = preferences().perso.map((old) => old === category.nom ? name : old);
+            if (collapsedCategories.perso.delete(category.nom)) collapsedCategories.perso.add(name);
+            category.nom = name;
+            changed();
+        }
+
+        function deleteCategory() {
+            const index = Number($('categorySelect').value);
+            if (!personal.categories[index] || !confirm('Supprimer cette catégorie et tous ses liens ?')) return;
+            personal.categories.splice(index, 1);
+            changed();
+        }
+
+        function addLink(event) {
+            event.preventDefault();
+            const index = Number($('linkCategory').value);
+            if (!personal.categories[index]) return notify('Crée d’abord une catégorie.');
+            const type = $('linkType').value;
+            let address = $('linkUrl').value.trim();
+            if (type === 'web' && !/^https?:\/\//i.test(address)) address = `https://${address}`;
+            const url = type === 'web' ? validWebsite(address) : null;
+            if (type === 'web' && !url) return notify('Adresse web invalide.');
+            if (type === 'dossier' && !validFolder(address)) return notify('Chemin Windows invalide.');
+            personal.categories[index].liens.push({
+                nom: $('linkName').value.trim(),
+                url: type === 'web' ? url.href : address,
+                type,
+                description: $('linkDescription').value.trim()
+            });
+            $('linkName').value = '';
+            $('linkUrl').value = '';
+            $('linkDescription').value = '';
+            changed();
+        }
+
+        // 9. MENU ACCESSIBLE AU SURVOL, AU CLIC ET AU CLAVIER
+        const menu = $('categoryMenu');
+        menu.addEventListener('mouseenter', () => setMenuOpen(true));
+        menu.addEventListener('mouseleave', () => {
+            if (!menuPinned) setMenuOpen(false);
+        });
+        $('categoryMenuButton').addEventListener('click', () => {
+            menuPinned = !menuPinned;
+            setMenuOpen(menuPinned);
+        });
+        document.addEventListener('click', (event) => {
+            if (!menu.contains(event.target)) {
+                menuPinned = false;
+                setMenuOpen(false);
+            }
+        });
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape') {
+                menuPinned = false;
+                setMenuOpen(false);
+                $('categoryMenuButton').focus();
+            }
+        });
+
+        // 10. BOUTONS ET DÉMARRAGE
+        $('openCommon').addEventListener('click', () => chooseFile('commun'));
+        $('openPersonal').addEventListener('click', () => chooseFile('perso'));
+        $('newPersonal').addEventListener('click', createPersonal);
+        $('reauthorize').addEventListener('click', reauthorizeFiles);
+        $('grantOnStart').addEventListener('click', reauthorizeFiles);
+        $('save').addEventListener('click', savePersonal);
+        $('addCategory').addEventListener('click', addCategory);
+        $('renameCategory').addEventListener('click', renameCategory);
+        $('deleteCategory').addEventListener('click', deleteCategory);
+        $('linkForm').addEventListener('submit', addLink);
+        $('linkType').addEventListener('change', () => {
+            $('linkUrl').placeholder = $('linkType').value === 'dossier'
+                ? '\\\\serveur\\partage\\dossier ou C:\\Projets\\Plans'
+                : 'https://exemple.fr';
+        });
+                  render();
+          $('reauthorize').hidden = true;
+          restoreAtStartup();
+</script>
+ </body>
+</html>
