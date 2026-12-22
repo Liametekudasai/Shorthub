@@ -1,0 +1,41 @@
+name: Compiler ShortHub Windows
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compiler:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - projet: desktop
+            executable: shorthub_desktop.exe
+          - projet: admin
+            executable: shorthub_admin.exe
+    defaults:
+      run:
+        working-directory: ${{ matrix.projet }}
+    steps:
+      - name: Recuperer le projet
+        uses: actions/checkout@v4
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Installer Rust
+        uses: dtolnay/rust-toolchain@stable
+      - name: Installer les dependances JavaScript
+        run: npm install
+      - name: Compiler sans installateur
+        run: npm run tauri build -- --no-bundle
+      - name: Recuperer le programme
+        uses: actions/upload-artifact@v4
+        with:
+          name: ShortHub-${{ matrix.projet }}-Windows
+          path: ${{ matrix.projet }}/src-tauri/target/release/${{ matrix.executable }}
+          if-no-files-found: error
