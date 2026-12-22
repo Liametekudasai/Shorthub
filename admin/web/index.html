@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ShortHub Admin | Gestion des favoris communs</title>
+    <style>
+        :root { font-family: Segoe UI, system-ui, sans-serif; color-scheme: light; --blue: #07387a; --orange: #ff5e11; --paper: #f3f7fb; --ink: #18304b; }
+        body { max-width: 1050px; margin: 28px auto; padding: 0 20px; background: var(--paper); color: var(--ink); }
+        h1 { color: var(--blue); letter-spacing: -.04em; margin-bottom: 3px; }
+        h1::before { content: ''; display: inline-block; width: 11px; height: 29px; border-radius: 8px; background: var(--orange); transform: rotate(22deg); margin-right: 12px; vertical-align: -4px; }
+        h2, h3 { color: var(--blue); }
+        button, input, select, textarea { font: inherit; border: 1px solid #a9bbcd; padding: 10px; border-radius: 8px; }
+        button { background: var(--blue); color: white; border: 0; cursor: pointer; }
+        button:disabled { opacity: .5; cursor: not-allowed; }
+        button.secondary { background: #536b85; }
+        button.danger { background: #ad3434; }
+        button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); }
+        .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0; }
+        .row input, .row textarea { flex: 1; min-width: 160px; }
+        .panel { background: white; border: 1px solid #dce5f0; border-radius: 12px; padding: 16px; margin: 16px 0; }
+        .status { padding: 12px; background: #e5edf7; border-left: 4px solid var(--orange); border-radius: 8px; }
+        .warning { padding: 12px; background: #fff0dc; border-left: 4px solid var(--orange); }
+        [hidden] { display: none !important; }
+        .category { border: 1px solid #d7e2ee; border-radius: 10px; margin: 12px 0; padding: 12px; background: #fff; }
+        .category h3 { margin: 0 0 10px; }
+        .item { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid #e5edf5; }
+        .item .info { min-width: 0; overflow-wrap: anywhere; }
+        .item small { display: block; color: #536b85; margin-top: 4px; }
+        .item p { margin: 4px 0 0; font-size: .9rem; }
+        .item button { flex-shrink: 0; }
+        .hint { font-size: .88rem; color: #536b85; }
+        .linkMenu { position: relative; flex-shrink: 0; }
+        .linkMenu summary { list-style: none; background: var(--blue); color: white; padding: 8px 12px; border-radius: 8px; cursor: pointer; }
+        .linkMenu summary::-webkit-details-marker { display: none; }
+        .linkMenuOptions { position: absolute; right: 0; top: 100%; z-index: 10; min-width: 210px; padding: 10px; background: white; border: 1px solid #a9bbcd; border-radius: 9px; box-shadow: 0 6px 20px #0002; }
+        .linkMenuOptions label { display: block; font-size: .85rem; }
+        .linkMenuOptions select, .linkMenuOptions button { width: 100%; margin-top: 7px; }
+        .linkMenuOptions button { text-align: left; }
+        @media (max-width: 520px) { .item { align-items: flex-start; } }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>ShortHub Admin</h1>
+        <p>Gestion du catalogue commun. Ce fichier est indépendant du portail des utilisateurs.</p>
+    </header>
+    <div class="row">
+        <button id="openFile" type="button">Ouvrir le JSON commun</button>
+        <button id="createFile" type="button" class="secondary">Créer un nouveau JSON</button>
+        <button id="saveFile" type="button" disabled>Enregistrer les modifications</button>
+    </div>
+    <div id="status" class="status" role="status">Ouvre le fichier commun pour commencer.</div>
+    <p id="unsaved" class="warning" role="alert" hidden>Modifications non enregistrées. Enregistre avant de quitter cette page.</p>
+    <main id="workspace" hidden>
+        <section class="panel">
+            <h2>Catégories</h2>
+            <div class="row">
+                <input id="newCategory" aria-label="Nouvelle catégorie" placeholder="Nom de la nouvelle catégorie">
+                <button id="addCategory" type="button">Ajouter une catégorie</button>
+            </div>
+            <div class="row">
+                <select id="selectedCategory" aria-label="Catégorie à modifier"></select>
+                <button id="renameCategory" type="button" class="secondary">Renommer</button>
+                <button id="deleteCategory" type="button" class="danger">Supprimer la catégorie</button>
+            </div>
+        </section>
+        <section class="panel">
+            <h2>Ajouter un raccourci commun</h2>
+            <form id="addLink">
+                <div class="row">
+                    <input id="linkName" aria-label="Nom du raccourci" placeholder="Nom du raccourci" required>
+                    <select id="linkType" aria-label="Type de raccourci">
+                        <option value="web">Site web</option>
+                        <option value="dossier">Dossier Windows</option>
+                    </select>
+                    <select id="linkCategory" aria-label="Catégorie du raccourci"></select>
+                </div>
+                <div class="row"><input id="linkUrl" aria-label="Adresse ou chemin" placeholder="https://exemple.fr" required></div>
+                <div class="row">
+                    <textarea id="linkDescription" rows="2" aria-label="Description" placeholder="Description facultative"></textarea>
+                    <button type="submit">Ajouter</button>
+                </div>
+            </form>
+        </section>
+        <section class="panel">
+            <h2>Catalogue commun</h2>
+            <p class="hint">Liste simple de toutes les catégories et de leurs raccourcis. Le bouton Supprimer agit uniquement sur la liste en cours, jusqu'à l'enregistrement.</p>
+            <div id="catalogue"></div>
+        </section>
+    </main>
+    <script>
+        'use strict';
+
+        // 1. Données et validation du format commun.
+        const $ = (id) => document.getElementById(id);
+        const DB_NAME = 'shorthub-admin-file-v1';
+        let catalogue = { categories: [] };
+        let fileHandle = null;
+        let dirty = false;
+        let loaded = false;
+
+        function status(message) {
+            $('status').textContent = message;
+        }
+
+        function normalize(data) {
+            if (!data || !Array.isArray(data.categories)) {
+                throw new Error('Format invalide : tableau "categories" absent.');
+            }
+            return {
+                categories: data.categories
+                    .filter((category) => category && typeof category.nom === 'string')
+                    .map((category) => ({
+                        nom: category.nom,
+                        liens: (Array.isArray(category.liens) ? category.liens : [])
+                            .filter((link) => link && typeof link.url === 'string')
+                            .map((link) => ({
+                                nom: String(link.nom || link.url),
+                                url: link.url,
+                                type: link.type === 'dossier' ? 'dossier' : 'web',
+                                description: String(link.description || '')
+                            }))
+                    }))
+            };
+        }
+
+        function website(text) {
+            try {
+                const url = new URL(text);
+                return ['http:', 'https:'].includes(url.protocol) ? url : null;
+            } catch {
+                return null;
+            }
+        }
+
+        function folder(text) {
+            return /^[a-zA-Z]:\\/.test(text) || /^\\\\[^\\]+\\[^\\]+/.test(text);
+        }
+
+        // 2. Modification et affichage de la liste.
+        function markChanged() {
+            dirty = true;
+            render();
+            status('Modifications non enregistrées.');
+        }
+
+        function render() {
+            $('workspace').hidden = !loaded;
+            $('unsaved').hidden = !dirty;
+            $('saveFile').disabled = !loaded || !dirty;
+            for (const id of ['selectedCategory', 'linkCategory']) {
+                const select = $(id);
+                const previous = select.value;
+                select.replaceChildren();
+                catalogue.categories.forEach((category, index) => {
+                    const option = document.createElement('option');
+                    option.value = String(index);
+                    option.textContent = category.nom;
+                    select.append(option);
+                });
+                if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+            }
+            const list = $('catalogue');
+            list.replaceChildren();
+            catalogue.categories.forEach((category, categoryIndex) => {
+                const section = document.createElement('section');
+                section.className = 'category';
+                const heading = document.createElement('h3');
+                heading.textContent = `${category.nom} (${category.liens.length})`;
+                section.append(heading);
+                category.liens.forEach((link, linkIndex) => {
+                    const row = document.createElement('div');
+                    row.className = 'item';
+                    const info = document.createElement('div');
+                    info.className = 'info';
+                    const name = document.createElement('strong');
+                    name.textContent = link.nom;
+                    const address = document.createElement('small');
+                    address.textContent = `${link.type === 'dossier' ? 'Dossier' : 'Site web'} : ${link.url}`;
+                    info.append(name, address);
+                    if (link.description) {
+                        const description = document.createElement('p');
+                        description.textContent = link.description;
+                        info.append(description);
+                    }
+                    const menu = document.createElement('details');
+                    menu.className = 'linkMenu';
+                    const summary = document.createElement('summary');
+                    summary.textContent = '☰';
+                    summary.title = 'Actions sur le raccourci';
+                    summary.setAttribute('aria-label', `Actions pour ${link.nom}`);
+                    const options = document.createElement('div');
+                    options.className = 'linkMenuOptions';
+                    const label = document.createElement('label');
+                    label.textContent = '📂 Changer de catégorie';
+                    const select = document.createElement('select');
+                    select.setAttribute('aria-label', `Déplacer ${link.nom}`);
+                    const placeholder = document.createElement('option');
+                    placeholder.value = '';
+                    placeholder.textContent = 'Choisir une catégorie…';
+                    select.append(placeholder);
+                    catalogue.categories.forEach((destination, destinationIndex) => {
+                        if (destinationIndex === categoryIndex) return;
+                        const option = document.createElement('option');
+                        option.value = String(destinationIndex);
+                        option.textContent = destination.nom;
+                        select.append(option);
+                    });
+                    select.addEventListener('change', () => {
+                        if (select.value === '') return;
+                        const destinationIndex = Number(select.value);
+                        const [moved] = catalogue.categories[categoryIndex].liens.splice(linkIndex, 1);
+                        catalogue.categories[destinationIndex].liens.push(moved);
+                        markChanged();
+                    });
+                    label.append(select);
+                    const remove = document.createElement('button');
+                    remove.type = 'button';
+                    remove.className = 'danger';
+                    remove.textContent = '🗑️ Supprimer';
+                    remove.addEventListener('click', () => {
+                        if (!confirm(`Supprimer « ${link.nom} » ?`)) return;
+                        catalogue.categories[categoryIndex].liens.splice(linkIndex, 1);
+                        markChanged();
+                    });
+                    options.append(label, remove);
+                    menu.append(summary, options);
+                    row.append(info, menu);
+                    section.append(row);
+                });
+                if (!category.liens.length) {
+                    const empty = document.createElement('p');
+                    empty.className = 'hint';
+                    empty.textContent = 'Aucun raccourci.';
+                    section.append(empty);
+                }
+                list.append(section);
+            });
+        }
+
+        function addCategory() {
+            const name = $('newCategory').value.trim();
+            if (!name) return;
+            if (catalogue.categories.some((category) => category.nom === name)) {
+                return status('Cette catégorie existe déjà.');
+            }
+            catalogue.categories.push({ nom: name, liens: [] });
+            $('newCategory').value = '';
+            markChanged();
+        }
+
+        function renameCategory() {
+            const index = Number($('selectedCategory').value);
+            const category = catalogue.categories[index];
+            if (!category) return;
+            const name = prompt('Nouveau nom de catégorie :', category.nom)?.trim();
+            if (!name || catalogue.categories.some((item, i) => i !== index && item.nom === name)) return;
+            category.nom = name;
+            markChanged();
+        }
+
+        function deleteCategory() {
+            const index = Number($('selectedCategory').value);
+            const category = catalogue.categories[index];
+            if (!category || !confirm(`Supprimer « ${category.nom} » et tous ses liens ?`)) return;
+            catalogue.categories.splice(index, 1);
+            markChanged();
+        }
+
+        function addLink(event) {
+            event.preventDefault();
+            const index = Number($('linkCategory').value);
+            if (!catalogue.categories[index]) return status('Crée d’abord une catégorie.');
+            const type = $('linkType').value;
+            let address = $('linkUrl').value.trim();
+            if (type === 'web' && !/^https?:\/\//i.test(address)) address = `https://${address}`;
+            const url = type === 'web' ? website(address) : null;
+            if (type === 'web' && !url) return status('Adresse web invalide.');
+            if (type === 'dossier' && !folder(address)) return status('Chemin Windows invalide.');
+            catalogue.categories[index].liens.push({
+                nom: $('linkName').value.trim(),
+                url: type === 'web' ? url.href : address,
+                type,
+                description: $('linkDescription').value.trim()
+            });
+            $('linkName').value = '';
+            $('linkUrl').value = '';
+            $('linkDescription').value = '';
+            markChanged();
+        }
+
+                  // 3. Accès natif au catalogue commun.
+          const invoke = window.__TAURI__.core.invoke;
+          async function loadFile(path) {
+              const result = await invoke('read_json', { kind: 'commun', path: path || null });
+              catalogue = normalize(JSON.parse(result.content));
+              fileHandle = result.path;
+              dirty = false; loaded = true; render();
+          }
+          async function openFile() {
+              if (dirty && !confirm('Modifications non enregistrées. Continuer ?')) return;
+              try {
+                  const path = await invoke('pick_json', { save: false, suggested: '' });
+                  if (!path) return;
+                  await loadFile(path); status('Fichier chargé : ' + path);
+              } catch (error) { status('Erreur : ' + error); }
+          }
+          async function createFile() {
+              if (dirty && !confirm('Modifications non enregistrées. Continuer ?')) return;
+              try {
+                  const path = await invoke('pick_json', { save: true, suggested: 'favoris_communs.json' });
+                  if (!path) return;
+                  catalogue = { categories: [] }; fileHandle = path;
+                  dirty = true; loaded = true; render(); await saveFile();
+              } catch (error) { status('Erreur : ' + error); }
+          }
+          async function saveFile() {
+              if (!fileHandle) return;
+              try {
+                  await invoke('write_json', { kind: 'commun', path: fileHandle, content: JSON.stringify(catalogue, null, 2) });
+                  dirty = false; render(); status('Catalogue enregistré.');
+              } catch (error) { status('Sauvegarde impossible : ' + error); }
+          }
+window.addEventListener('beforeunload', (event) => {
+            if (!dirty) return;
+            event.preventDefault();
+            event.returnValue = '';
+        });
+
+        // 4. Événements et démarrage.
+        $('openFile').addEventListener('click', openFile);
+        $('createFile').addEventListener('click', createFile);
+        $('saveFile').addEventListener('click', saveFile);
+        $('addCategory').addEventListener('click', addCategory);
+        $('renameCategory').addEventListener('click', renameCategory);
+        $('deleteCategory').addEventListener('click', deleteCategory);
+        $('addLink').addEventListener('submit', addLink);
+        $('linkType').addEventListener('change', () => {
+            $('linkUrl').placeholder = $('linkType').value === 'dossier'
+                ? '\\\\serveur\\partage\\dossier ou C:\\Projets\\Plans'
+                : 'https://exemple.fr';
+        });
+                  loadFile(null).then(() => status('Catalogue commun chargé automatiquement.')).catch(() => status('Sélectionne le JSON commun pour commencer.'));
+</script>
+</body>
+</html>

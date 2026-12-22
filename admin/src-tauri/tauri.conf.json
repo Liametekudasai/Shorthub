@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ShortHub Admin",
+  "version": "0.1.0",
+  "identifier": "fr.shorthub.admin",
+  "build": {
+    "frontendDist": "../web"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "title": "ShortHub Admin",
+        "width": 1200,
+        "height": 850
+      }
+    ]
+  },
+  "bundle": {
+    "active": false
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "identifier": "default",
+  "description": "Fen\u00eatre principale",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default"
+  ]
+}
